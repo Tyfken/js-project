@@ -8,10 +8,22 @@
 // Step 1: The official API address. An endpoint is added after this address.
 // Official docs: https://github.com/fedeperin/potterapi
 // Note: "pottherapy" is a typo and returns 404; the working API is "potterapi".
-export const BASE_URL = "https://potterapi-fedeperin.vercel.app";
+// The PotterAPI README (Dec 2026) says the newer Vercel deployment is down
+// (it answers 402 DEPLOYMENT_DISABLED) and points to this older server instead.
+export const BASE_URL = "https://potterapi.onrender.com";
 
-// Step 2: Languages shown in the language menu.
+// Step 2: Languages shown in the language menu, with their native names.
 export const LANGUAGES = ["en", "es", "fr", "it", "pt", "uk", "id"];
+
+export const LANGUAGE_LABELS = {
+  en: "English",
+  es: "Español",
+  fr: "Français",
+  it: "Italiano",
+  pt: "Português",
+  uk: "Українська",
+  id: "Bahasa Indonesia",
+};
 
 // Important: the API does NOT provide Indonesian content.
 // Indonesian interface labels are available, but API content falls back to English.
@@ -28,14 +40,6 @@ export const TITLE_FIELDS = {
   books: "title",
   houses: "house",
   spells: "spell",
-};
-
-// These IDs match the <template> elements near the bottom of index.html.
-export const TEMPLATE_IDS = {
-  characters: "tpl-character",
-  books: "tpl-book",
-  houses: "tpl-house",
-  spells: "tpl-spell",
 };
 
 // ---------------------------------------------------------------------------
@@ -76,8 +80,9 @@ export const AUTH = {
   longestLockMs: 300000,
 };
 
-// Network settings: wait at most 10 seconds, then try twice more if appropriate.
-export const REQUEST_TIMEOUT_MS = 10000;
+// Network settings: wait at most 20 seconds, then try twice more if appropriate.
+// 20 seconds gives the free Render server time to wake up after a quiet period.
+export const REQUEST_TIMEOUT_MS = 20000;
 export const MAX_RETRIES = 2;
 
 /**

@@ -1,0 +1,622 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* =====================================================================
+         TAILWIND THEME + COMPONENTS
+         1. Theme variables and base defaults
+         2. Reusable controls
+         3. Page sections
+         4. Cards, panel, dialogs
+         ===================================================================== */
+      @layer base {
+        :root {
+          --paper: 243 237 224;
+          --card: 251 247 236;
+          --ink: 30 26 22;
+          --muted: 104 94 80;
+          --seal: 138 43 43;
+          --on-seal: 251 247 236;
+          --brass: 176 141 58;
+          --panel: 38 32 26;
+          --on-panel: 243 237 224;
+          color-scheme: light;
+        }
+        @media (prefers-color-scheme: dark) {
+          :root {
+            --paper: 21 18 15;
+            --card: 30 26 21;
+            --ink: 237 228 208;
+            --muted: 168 157 137;
+            --seal: 217 122 110;
+            --on-seal: 21 18 15;
+            --brass: 201 162 75;
+            --panel: 42 36 27;
+            --on-panel: 237 228 208;
+            color-scheme: dark;
+          }
+        }
+        html {
+          scroll-padding-top: 4.5rem;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          html {
+            scroll-behavior: smooth;
+          }
+        }
+        body {
+          @apply bg-paper font-sans text-ink antialiased;
+          background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        }
+        h1,
+        h2,
+        h3 {
+          @apply font-display;
+        }
+        [hidden] {
+          display: none !important;
+        }
+        :focus-visible {
+          @apply outline outline-2 outline-offset-2 outline-seal;
+        }
+        ::selection {
+          @apply bg-seal text-on-seal;
+        }
+        input[type="checkbox"],
+        input[type="radio"] {
+          @apply accent-seal;
+        }
+        input[type="checkbox"] {
+          @apply h-4 w-4 shrink-0;
+        }
+        [aria-invalid="true"] {
+          border-color: rgb(var(--seal)) !important;
+        }
+      }
+
+      @layer components {
+        /* ---------- Layout and reusable controls ---------- */
+        .container {
+          @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+        }
+        .eyebrow {
+          @apply font-mono text-[11px] uppercase tracking-[.16em] text-muted;
+        }
+        .btn {
+          @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink/40 px-4 py-2 text-sm font-medium text-ink transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+        }
+        .btn:hover:not(:disabled) {
+          @apply border-ink bg-ink/5;
+        }
+        .btn-primary {
+          @apply border-seal bg-seal text-on-seal;
+        }
+        .btn-primary:hover:not(:disabled) {
+          @apply border-seal bg-seal brightness-110;
+        }
+        .btn-dashed {
+          @apply border-dashed;
+        }
+        .btn-compact {
+          @apply px-3 py-1.5;
+        }
+        .btn-square {
+          @apply px-2.5 py-1.5;
+        }
+        .btn-link {
+          @apply inline-flex items-center gap-1 text-sm font-medium underline decoration-brass decoration-2 underline-offset-4 transition-colors hover:text-seal;
+        }
+        .link-arrow::after {
+          content: "→";
+        }
+        .icon {
+          @apply h-5 w-5 shrink-0;
+        }
+        .icon-small {
+          @apply h-4 w-4;
+        }
+        .full-width {
+          @apply w-full;
+        }
+        .input {
+          @apply block w-full rounded-sm border border-ink/30 bg-card px-3 py-2 text-base text-ink placeholder:text-muted/70 focus:border-seal;
+        }
+        .select {
+          @apply block w-full appearance-none rounded-sm border border-ink/30 bg-card px-3 py-2 pr-9 text-base text-ink focus:border-seal;
+          background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%238a7f6c' stroke-width='1.5'/></svg>");
+          background-repeat: no-repeat;
+          background-position: right 0.75rem center;
+          background-size: 0.65rem;
+        }
+        .select-compact {
+          @apply w-auto py-1.5 text-sm;
+        }
+        .checkbox-label,
+        .radio-label {
+          @apply flex items-center gap-2.5 text-sm;
+        }
+        .field-label {
+          @apply mb-1.5 block;
+        }
+        .field-error {
+          @apply mt-2 text-sm font-medium text-seal;
+        }
+        .skip-link {
+          @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper;
+        }
+        .noscript-message {
+          @apply py-6;
+        }
+
+        /* ---------- Header and navigation ---------- */
+        .site-header {
+          @apply border-b-[3px] border-double border-ink/50;
+        }
+        .header-inner {
+          @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-5;
+        }
+        .brand {
+          @apply flex items-center gap-4;
+        }
+        .brand-logo {
+          @apply h-10 w-auto shrink-0 sm:h-12;
+        }
+        .brand-title {
+          @apply text-3xl font-semibold italic leading-none sm:text-4xl;
+        }
+        .tagline {
+          @apply mt-1.5 text-sm text-muted;
+        }
+        .header-controls {
+          @apply flex flex-wrap items-center gap-4;
+        }
+        .language-control {
+          @apply flex items-center gap-2;
+        }
+        .fav-badge {
+          @apply font-mono text-xs opacity-80 empty:hidden;
+        }
+        .main-nav {
+          @apply sticky top-0 z-30 border-b border-ink/15 bg-paper;
+        }
+        .nav-list {
+          @apply flex gap-9;
+        }
+        .tab-top {
+          @apply -mb-px border-b-2 border-transparent py-3 font-display text-xl text-muted transition-colors hover:text-ink;
+        }
+        .tab-top[aria-current="page"] {
+          @apply border-seal text-ink;
+        }
+        .main-content {
+          @apply py-10 focus:outline-none sm:py-14;
+        }
+
+        /* ---------- Home screen ---------- */
+        .home-view {
+          @apply space-y-20;
+          counter-reset: part;
+        }
+        .home-intro {
+          @apply grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end;
+        }
+        .home-title {
+          @apply text-6xl font-semibold italic leading-[.92] sm:text-8xl;
+        }
+        .surprise-section {
+          @apply mt-10;
+        }
+        .surprise-title {
+          @apply mb-3 font-mono;
+        }
+        .surprise-list {
+          @apply flex flex-wrap gap-2;
+        }
+        .spell-of-day {
+          @apply bg-panel p-8 text-on-panel outline outline-1 outline-offset-[-9px] outline-brass/60 sm:p-10;
+        }
+        .spell-of-day-title {
+          @apply font-mono text-brass;
+        }
+        .spell-of-day-name {
+          @apply mt-8 font-display text-5xl font-semibold italic leading-none sm:text-6xl;
+          overflow-wrap: anywhere;
+        }
+        .spell-of-day-use {
+          @apply mt-5 max-w-prose text-on-panel/80;
+        }
+        .teaser {
+          counter-increment: part;
+        }
+        .section-heading {
+          @apply flex items-end justify-between gap-4 border-b border-ink/30 pb-3;
+        }
+        .section-heading h3 {
+          @apply text-3xl font-semibold;
+        }
+        .teaser > .section-heading h3::before {
+          content: counter(part, upper-roman) ".";
+          @apply mr-3 align-middle font-mono text-sm text-brass;
+        }
+        .teaser-grid {
+          @apply mt-6 grid grid-cols-2 gap-5 md:grid-cols-4;
+        }
+        .teaser-grid-wide {
+          @apply grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4;
+        }
+
+        /* ---------- Explore screen ---------- */
+        .browse-title {
+          @apply text-5xl font-semibold italic sm:text-7xl;
+        }
+        .category-tabs {
+          @apply mt-8;
+        }
+        .tab-list {
+          @apply flex flex-wrap items-end gap-1 border-b border-ink/30;
+        }
+        .tab-folder {
+          @apply -mb-px border border-b-0 border-ink/20 bg-ink/5 px-4 py-2.5 text-sm text-muted transition-colors hover:text-ink;
+        }
+        .tab-folder[aria-current="true"] {
+          @apply border-ink/40 bg-paper font-medium text-ink;
+          box-shadow: inset 0 2px 0 0 rgb(var(--seal));
+        }
+        .search-form {
+          @apply mt-8;
+        }
+        .search-row {
+          @apply flex flex-wrap items-end gap-3;
+        }
+        .search-field {
+          @apply min-w-[14rem] flex-1;
+        }
+        .search-input {
+          @apply block w-full border-0 border-b-2 border-ink/50 bg-transparent px-0 py-2 font-display text-3xl placeholder:italic placeholder:text-muted/60 focus:border-seal;
+        }
+        .search-scope {
+          @apply mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm;
+        }
+        .browse-layout {
+          @apply mt-10 grid gap-x-10 gap-y-6 lg:grid-cols-[15.5rem_minmax(0,1fr)];
+        }
+        .filters-panel {
+          @apply border-t border-ink/30 lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:self-start lg:overflow-y-auto lg:border-t-0 lg:pr-1;
+        }
+        .filters-panel > summary {
+          @apply flex cursor-pointer list-none items-center justify-between py-2 font-mono text-[11px] uppercase tracking-[.16em] text-muted;
+        }
+        .filters-panel > summary::-webkit-details-marker {
+          display: none;
+        }
+        .filters-panel > summary::after {
+          content: "+";
+          @apply text-base;
+        }
+        .filters-panel[open] > summary::after {
+          content: "−";
+        }
+        .filter-form {
+          @apply mt-3 space-y-8;
+        }
+        .filter-group {
+          @apply space-y-4;
+        }
+        .filter-legend {
+          @apply mb-3 font-display text-2xl font-semibold;
+        }
+        .filter-number-grid {
+          @apply grid grid-cols-2 gap-3;
+        }
+        .active-filters {
+          @apply mt-5 flex flex-wrap gap-2;
+        }
+        .filter-chip {
+          @apply inline-flex items-center gap-2 border border-ink/30 px-2.5 py-1 font-mono text-xs transition-colors hover:border-seal hover:text-seal;
+        }
+        .results-column {
+          @apply min-w-0;
+        }
+        .results-toolbar {
+          @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-ink/30 pb-3;
+        }
+        .sort-bar {
+          @apply flex flex-wrap items-center gap-x-3 gap-y-2;
+        }
+        .descending-toggle[aria-pressed="true"] {
+          @apply border-ink bg-ink text-paper;
+        }
+        .error-panel {
+          @apply mt-6 border-l-4 border-seal bg-seal/10 p-5;
+        }
+        .error-panel h3 {
+          @apply text-2xl font-semibold;
+        }
+        .error-panel p {
+          @apply mt-1 text-sm;
+        }
+        .error-panel .btn {
+          @apply mt-4;
+        }
+        .empty-state {
+          @apply mt-6 border border-dashed border-ink/30 px-6 py-16 text-center;
+        }
+        .empty-state h3 {
+          @apply text-4xl font-semibold italic;
+        }
+        .empty-state p {
+          @apply mt-2 text-muted;
+        }
+        .empty-state .btn {
+          @apply mt-5;
+        }
+        .results-grid {
+          @apply mt-6 grid grid-cols-2 gap-5 md:grid-cols-3;
+        }
+        .results-grid[data-category="houses"],
+        .results-grid[data-category="spells"] {
+          @apply grid-cols-1 sm:grid-cols-2 md:grid-cols-2;
+        }
+        .global-results {
+          @apply mt-6 space-y-12;
+        }
+        .global-section {
+          @apply space-y-5;
+        }
+        .global-heading {
+          @apply border-b border-ink/30 pb-2 font-display text-2xl font-semibold;
+        }
+        .global-grid {
+          @apply grid grid-cols-2 gap-5 md:grid-cols-3;
+        }
+        .pager {
+          @apply mt-12 flex items-center justify-center gap-5 border-t border-ink/20 pt-6;
+        }
+
+        /* ---------- Cards ---------- */
+        .card {
+          @apply relative border border-ink/20 bg-card transition duration-200 hover:border-ink/50 motion-reduce:transition-none;
+        }
+        .card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 12px 24px -16px rgb(var(--ink) / 0.5);
+        }
+        .card::before {
+          content: "№\00a0" attr(data-index);
+          @apply absolute right-2 top-2 z-10 bg-paper/90 px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-muted;
+        }
+        .card-article {
+          @apply flex h-full flex-col;
+        }
+        .card-plate {
+          @apply relative aspect-[3/4] overflow-hidden border-b border-ink/15 bg-ink/5;
+        }
+        .card[data-category="books"] .card-plate {
+          @apply aspect-[2/3];
+        }
+        .card[data-category="houses"] .card-plate {
+          @apply aspect-square;
+        }
+        .plate-glyph {
+          @apply absolute inset-0 m-auto h-10 w-10 text-brass/50;
+        }
+        .card-image {
+          @apply relative h-full w-full object-cover object-top;
+        }
+        .house-image {
+          @apply object-contain object-center p-4;
+        }
+        .house-badge {
+          @apply absolute bottom-2 left-2 bg-ink px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-paper;
+        }
+        .card-content {
+          @apply flex flex-1 flex-col gap-3 p-4;
+        }
+        .card[data-category="houses"] .card-content {
+          @apply gap-4 p-5;
+        }
+        .card-title {
+          @apply text-xl font-semibold leading-tight;
+          overflow-wrap: anywhere;
+        }
+        .card[data-category="houses"] .card-title {
+          @apply text-3xl leading-none;
+        }
+        .card-subtitle {
+          @apply font-display italic text-muted;
+        }
+        .book-number {
+          @apply text-seal;
+        }
+        .meta {
+          @apply space-y-2 text-sm;
+        }
+        .meta > div {
+          @apply grid grid-cols-[5.25rem_minmax(0,1fr)] gap-3;
+        }
+        .meta dt {
+          @apply pt-[3px] font-mono text-[10px] uppercase tracking-wider text-muted;
+        }
+        .meta dd {
+          @apply min-w-0;
+          overflow-wrap: anywhere;
+        }
+        .tags {
+          @apply flex flex-wrap gap-1.5;
+        }
+        .chip-item {
+          @apply border border-ink/25 px-1.5 py-0.5 text-xs;
+        }
+        .color-item {
+          @apply inline-flex items-center gap-1.5;
+        }
+        .color-swatch {
+          @apply h-2.5 w-2.5 shrink-0 rounded-full border border-ink/30;
+        }
+        .card-description {
+          @apply line-clamp-3 text-sm text-muted;
+        }
+        .card-actions {
+          @apply mt-auto flex items-center justify-between gap-2 pt-3;
+        }
+        .favorite-button {
+          @apply -m-1.5 inline-flex items-center gap-2 p-1.5 text-sm text-muted transition-colors hover:text-seal;
+        }
+        .favorite-button[aria-pressed="true"] {
+          @apply text-seal;
+        }
+        .favorite-button[aria-pressed="true"] path {
+          fill: currentColor;
+        }
+        .spell-article {
+          @apply gap-3 px-5 pb-5 pt-10;
+        }
+        .spell-article .card-title {
+          @apply text-3xl italic;
+        }
+        .spell-use {
+          @apply text-sm text-muted;
+        }
+        .spell-article .card-actions {
+          @apply border-t border-ink/15;
+        }
+        .skeleton {
+          @apply animate-pulse border border-ink/10 bg-card motion-reduce:animate-none;
+        }
+        .skeleton-image {
+          @apply aspect-[3/4] bg-ink/10;
+        }
+        .skeleton-lines {
+          @apply space-y-3 p-4;
+        }
+        .skeleton-line {
+          @apply h-5 w-3/4 bg-ink/10;
+        }
+        .skeleton-line-short {
+          @apply h-3 w-1/2;
+        }
+
+        /* ---------- Favorites panel ---------- */
+        .favorites-panel {
+          @apply fixed inset-y-0 right-0 z-40 flex w-[min(92vw,26rem)] flex-col gap-6 overflow-y-auto border-l border-ink/30 bg-card p-6 shadow-[-16px_0_32px_-20px_rgb(0_0_0/.5)];
+        }
+        .panel-header {
+          @apply flex items-start justify-between gap-4 border-b border-ink/20 pb-4;
+        }
+        .panel-title {
+          @apply text-3xl font-semibold italic leading-tight;
+        }
+        .auth-title,
+        .account-title {
+          @apply text-2xl font-semibold;
+        }
+        .auth-hint {
+          @apply mt-1 text-sm text-muted;
+        }
+        .auth-form {
+          @apply mt-5 space-y-4;
+        }
+        .auth-error {
+          @apply border-l-4 border-seal bg-seal/10 px-3 py-2 text-sm;
+        }
+        .auth-reset {
+          @apply mt-5;
+        }
+        .fav-counter {
+          @apply mt-1;
+        }
+        .favorite-slots {
+          @apply mt-5 space-y-3;
+          counter-reset: slot;
+        }
+        .favorite-slot {
+          @apply relative flex min-h-[4rem] items-center gap-3 border border-dashed border-ink/30 py-2 pl-10 pr-2 text-sm text-muted;
+          counter-increment: slot;
+        }
+        .favorite-slot::before {
+          content: counter(slot, decimal-leading-zero);
+          @apply absolute left-3 font-mono text-[11px] text-muted;
+        }
+        .slot-filled {
+          @apply border-solid border-ink/30 bg-paper text-ink;
+        }
+        .slot-empty {
+          @apply flex-1;
+        }
+        .slot-image {
+          @apply h-10 w-10 shrink-0 object-cover object-top;
+        }
+        .slot-label {
+          @apply min-w-0 flex-1 truncate font-medium;
+        }
+        .slot-remove {
+          @apply ml-auto grid h-8 w-8 shrink-0 place-items-center border border-ink/30 text-lg leading-none transition-colors hover:border-seal hover:text-seal;
+        }
+        .account-actions {
+          @apply mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-ink/20 pt-5;
+        }
+
+        /* ---------- Dialogs, toasts, footer ---------- */
+        .dialog {
+          @apply m-auto max-h-[90vh] w-[min(94vw,46rem)] overflow-y-auto border border-ink/40 bg-card p-0 text-ink;
+        }
+        .dialog::backdrop {
+          background-color: rgb(var(--ink) / 0.6);
+        }
+        .dialog-header {
+          @apply sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-ink/20 bg-card px-6 py-4;
+        }
+        .dialog-title {
+          @apply text-3xl font-semibold italic leading-tight sm:text-4xl;
+        }
+        .dialog-body {
+          @apply p-6;
+        }
+        .dialog-body .card-plate {
+          @apply border-b-0;
+        }
+        .dialog-body .card-description {
+          @apply line-clamp-none text-base text-ink/80;
+        }
+        .dialog-body .card-article:has(> .card-plate) {
+          @apply sm:grid sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6;
+        }
+        .dialog-footer {
+          @apply flex justify-end border-t border-ink/20 px-6 py-4;
+        }
+        .swap-dialog {
+          @apply w-[min(92vw,28rem)] p-6;
+        }
+        .swap-dialog h2 {
+          @apply text-3xl font-semibold italic;
+        }
+        .swap-description {
+          @apply mt-2 text-sm text-muted;
+        }
+        .swap-description strong {
+          @apply font-semibold text-ink;
+        }
+        .swap-options {
+          @apply mt-4 space-y-2 border-0 p-0;
+        }
+        .swap-option {
+          @apply flex cursor-pointer items-center gap-3 border border-ink/25 px-3 py-2.5 text-sm hover:border-ink/60 has-[:checked]:border-ink has-[:checked]:bg-ink/5;
+        }
+        .dialog-actions {
+          @apply mt-6 flex justify-end gap-3;
+        }
+        .toast-region {
+          @apply pointer-events-none fixed bottom-5 left-1/2 z-50 flex max-w-[94vw] -translate-x-1/2 flex-col items-center gap-2;
+        }
+        .toast {
+          @apply bg-ink px-4 py-2.5 text-sm font-medium text-paper shadow-lg;
+        }
+        .site-footer {
+          @apply mt-24 border-t border-ink/20;
+        }
+        .footer-inner {
+          @apply flex flex-wrap gap-x-5 gap-y-1 py-8 font-mono text-xs text-muted;
+        }
+        .footer-inner a {
+          @apply underline underline-offset-4 hover:text-seal;
+        }
+      }

@@ -18,7 +18,7 @@ import {
 } from "../storage/account-store.js";
 import { cleanSpaces } from "../utils.js";
 
-const USERNAME_RULE = /^[\p{L}\p{N} '\-]{2,24}$/u;
+const USERNAME_RULE = /^[\p{L}\p{N} '-]{2,24}$/u;
 
 /** Return a normal failure object that the form can translate and display. */
 function authError(errorKey, values = {}) {
